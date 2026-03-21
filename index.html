@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flowy - Portfolio</title>
+    <style>
+        @import url('https://fonts.googleapis.com');
+        body, html { margin: 0; padding: 0; height: 100%; background: #000; display: flex; justify-content: center; align-items: center; font-family: 'JetBrains Mono', monospace; overflow: hidden; }
+        .background { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: url('https://images.unsplash.com') no-repeat center center; background-size: cover; filter: grayscale(100%) brightness(20%); z-index: -2; }
+        .rain { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: url('https://raw.githubusercontent.com'); opacity: 0.2; animation: rain 0.3s linear infinite; z-index: -1; }
+        @keyframes rain { from { background-position: 0 0; } to { background-position: 100px 500px; } }
+        .card { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.1); padding: 50px 30px; border-radius: 20px; width: 350px; text-align: center; box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8); }
+        h1 { color: #fff; letter-spacing: 5px; font-size: 24px; margin: 10px 0; text-transform: uppercase; }
+        p { color: #aaa; font-size: 13px; line-height: 1.6; margin-bottom: 30px; }
+        .btn { display: block; text-decoration: none; color: #fff; background: rgba(255, 255, 255, 0.05); padding: 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.1); transition: 0.3s; text-transform: uppercase; font-size: 12px; letter-spacing: 2px; }
+        .btn:hover { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.5); }
+    </style>
+</head>
+<body>
+    <div class="background"></div>
+    <div class="rain"></div>
+    <div class="card">
+        <h1>FLOWY</h1>
+        <p>I study areas such as OSINT and social engineering.</p>
+        <a href="https://t.me" target="_blank" class="btn">Telegram</a>
+    </div>
+    <audio id="audio" loop> <source src="music.mp3" type="audio/mpeg"> </audio>
+    <script>
+        document.body.addEventListener('click', () => {
+            const audio = document.getElementById('audio');
+            if (audio.paused) audio.play();
+        }, { once: true });
+    </script>
+</body>
+</html>
