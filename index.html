@@ -251,8 +251,8 @@
     <div class="ambient-light"></div>
     <canvas id="snow"></canvas>
 
-    <!-- Файл музыки должен называться строго music.mp3 (маленькими буквами) в той же папке -->
-    <audio id="bg-music" src="./music.mp3" loop preload="auto" playsinline></audio>
+    <!-- Ваш точный аудиофайл -->
+    <audio id="bg-music" loop preload="auto" playsinline></audio>
 
     <button id="sound-toggle" onclick="toggleAudio()">sound: on</button>
 
@@ -274,8 +274,8 @@
                         <text x="50%" y="53%" dominant-baseline="middle" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-family="monospace" font-size="24" font-weight="300">m</text>
                     </svg>
                 </div>
-                <!-- Файл аватарки должен называться строго avatar.jpg (маленькими буквами) в той же папке -->
-                <img src="./avatar.jpg" alt="miary" onerror="this.style.display='none'">
+                <!-- Ваша точная аватарка -->
+                <img src="./IMG_20261127_090648_326.jpg" alt="miary" onerror="this.style.display='none'">
             </div>
             <h1 class="glow-title">miary</h1>
         </div>
@@ -286,6 +286,10 @@
         var audioCtx = null;
         var isPlaying = false;
         var useSynth = false;
+
+        // Безопасная установка пути к треку с пробелами и длинным тире
+        var bgMusic = document.getElementById('bg-music');
+        bgMusic.src = encodeURI('./Clams Casino — All I Need (www.lightaudio.ru).mp3');
 
         function startSynth() {
             try {
@@ -301,4 +305,3 @@
                 masterGain.connect(audioCtx.destination);
 
                 var freqs = [110, 164.81, 196.00, 246.94];
-                for (var i = 0; i < freqs.length; i++) {
