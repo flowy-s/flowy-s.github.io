@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>just again</title>
     <style>
         @import url('https://googleapis.com');
@@ -15,6 +15,7 @@
             font-family: 'JetBrains Mono', monospace; 
             overflow: hidden; 
             color: white; 
+            -webkit-tap-highlight-color: transparent;
         }
 
         /* Глубокий световой градиент на фоне */
@@ -24,31 +25,31 @@
             left: 0; 
             width: 100%; 
             height: 100%; 
-            background: radial-gradient(circle at 50% 50%, rgba(160, 185, 255, 0.14) 0%, rgba(40, 50, 90, 0.08) 40%, #020205 85%);
+            background: radial-gradient(circle at 50% 50%, rgba(160, 185, 255, 0.16) 0%, rgba(40, 50, 90, 0.08) 45%, #020205 85%);
             z-index: 0; 
         }
 
-        /* Мягкие световые ауры */
+        /* Мягкая световая аура */
         .ambient-light {
             position: fixed;
-            width: 65vw;
-            height: 65vw;
+            width: 75vw;
+            height: 75vw;
             max-width: 700px;
             max-height: 700px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, rgba(130, 160, 255, 0.04) 50%, transparent 70%);
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(130, 160, 255, 0.05) 50%, transparent 70%);
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
             filter: blur(45px);
             z-index: 1;
             pointer-events: none;
-            animation: breatheLight 7s ease-in-out infinite alternate;
+            animation: breatheLight 6s ease-in-out infinite alternate;
         }
 
         @keyframes breatheLight {
-            0% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.6; }
-            100% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+            0% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.65; }
+            100% { transform: translate(-50%, -50%) scale(1.25); opacity: 1; }
         }
 
         canvas#particles { 
@@ -74,7 +75,12 @@
             justify-content: center; 
             align-items: center;
             cursor: pointer; 
-            transition: opacity 1.4s ease, visibility 1.4s ease;
+            transition: opacity 1.2s ease, visibility 1.2s ease;
+        }
+        #intro.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
         }
         .intro-text {
             font-size: 13px; 
@@ -84,6 +90,7 @@
             text-shadow: 0 0 15px rgba(255, 255, 255, 0.9), 0 0 30px rgba(180, 200, 255, 0.5);
             animation: pulse 2.5s infinite;
             user-select: none;
+            pointer-events: none;
         }
         @keyframes pulse { 
             0%, 100% { opacity: 0.25; transform: scale(0.98); } 
@@ -99,7 +106,7 @@
             height: 100vh; 
             position: relative; 
             z-index: 10; 
-            transition: opacity 2s ease, visibility 2s ease; 
+            transition: opacity 1.8s ease, visibility 1.8s ease; 
             visibility: hidden; 
             padding: 0 20px;
             text-align: center;
@@ -110,7 +117,7 @@
         }
 
         .glow-title {
-            font-size: clamp(24px, 6vw, 44px);
+            font-size: clamp(26px, 7vw, 48px);
             font-weight: 400;
             letter-spacing: 12px;
             padding-left: 12px;
@@ -120,7 +127,7 @@
                 0 0 10px rgba(255, 255, 255, 0.95),
                 0 0 25px rgba(255, 255, 255, 0.75),
                 0 0 50px rgba(170, 195, 255, 0.6),
-                0 0 90px rgba(130, 165, 255, 0.4);
+                0 0 90px rgba(130, 165, 255, 0.45);
             animation: textGlow 4s ease-in-out infinite alternate;
             user-select: none;
         }
@@ -166,7 +173,6 @@
         #sound-toggle:hover {
             color: #fff;
             border-color: rgba(255, 255, 255, 0.4);
-            box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
         }
     </style>
 </head>
@@ -175,11 +181,6 @@
     <div class="background-overlay"></div>
     <div class="ambient-light"></div>
     <canvas id="particles"></canvas>
-
-    <!-- Если рядом есть music.mp3 — включится он, иначе запустится встроенный эмбиент -->
-    <audio id="bg-music" loop preload="auto">
-        <source src="music.mp3" type="audio/mpeg">
-    </audio>
 
     <button id="sound-toggle">sound: on</button>
 
@@ -194,67 +195,67 @@
     <script>
         const intro = document.getElementById('intro');
         const mainContent = document.getElementById('main-content');
-        const bgMusic = document.getElementById('bg-music');
         const soundToggle = document.getElementById('sound-toggle');
 
         let audioCtx = null;
         let isPlaying = false;
-        let useSynth = false;
-        let masterGain = null;
+        let entered = false;
 
         function startAmbientSynth() {
-            const AudioContext = window.AudioContext || window.webkitAudioContext;
-            audioCtx = new AudioContext();
-            masterGain = audioCtx.createGain();
-            masterGain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-            masterGain.connect(audioCtx.destination);
-
-            const freqs = [110, 164.81, 196.00, 246.94];
-            freqs.forEach((f, idx) => {
-                const osc = audioCtx.createOscillator();
-                const oscGain = audioCtx.createGain();
-                osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
-                osc.frequency.setValueAtTime(f, audioCtx.currentTime);
-                oscGain.gain.setValueAtTime(0.25 / freqs.length, audioCtx.currentTime);
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
                 
-                osc.connect(oscGain);
-                oscGain.connect(masterGain);
-                osc.start();
-            });
-            useSynth = true;
-            isPlaying = true;
+                audioCtx = new AudioContext();
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const masterGain = audioCtx.createGain();
+                masterGain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                masterGain.connect(audioCtx.destination);
+
+                const freqs = [110, 164.81, 196.00, 246.94];
+                freqs.forEach((f, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const oscGain = audioCtx.createGain();
+                    osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+                    osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+                    oscGain.gain.setValueAtTime(0.25 / freqs.length, audioCtx.currentTime);
+                    
+                    osc.connect(oscGain);
+                    oscGain.connect(masterGain);
+                    osc.start();
+                });
+                isPlaying = true;
+            } catch (e) {
+                console.log(e);
+            }
         }
 
-        bgMusic.volume = 0.4;
+        function enterSite(e) {
+            if (entered) return;
+            entered = true;
 
-        intro.addEventListener('click', () => {
-            intro.style.opacity = '0';
-            intro.style.visibility = 'hidden';
+            intro.classList.add('hidden');
             mainContent.classList.add('visible');
             soundToggle.style.display = 'block';
 
-            bgMusic.play().then(() => {
-                isPlaying = true;
-            }).catch(() => {
-                startAmbientSynth();
-            });
-        });
+            startAmbientSynth();
+        }
+
+        // Поддержка и клика мышкой, и касания пальцем на iPhone
+        intro.addEventListener('click', enterSite);
+        intro.addEventListener('touchstart', enterSite, { passive: true });
 
         soundToggle.addEventListener('click', () => {
+            if (!audioCtx) return;
             if (isPlaying) {
-                if (useSynth && audioCtx) {
-                    audioCtx.suspend();
-                } else {
-                    bgMusic.pause();
-                }
+                audioCtx.suspend();
                 soundToggle.textContent = 'sound: off';
                 isPlaying = false;
             } else {
-                if (useSynth && audioCtx) {
-                    audioCtx.resume();
-                } else {
-                    bgMusic.play();
-                }
+                audioCtx.resume();
                 soundToggle.textContent = 'sound: on';
                 isPlaying = true;
             }
@@ -295,4 +296,3 @@
                 if (this.glow) {
                     ctx.shadowBlur = 12;
                     ctx.shadowColor = 'rgba(200, 220, 255, 0.9)';
-                }
