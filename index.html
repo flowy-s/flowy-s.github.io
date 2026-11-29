@@ -3,39 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flowy - Portfolio</title>
+    <title>just again</title>
     <style>
-        /* Исправленная ссылка для загрузки шрифта JetBrains Mono */
         @import url('https://googleapis.com');
         
         body, html { 
             margin: 0; 
             padding: 0; 
             height: 100%; 
-            background: #000; 
+            background: #030408; 
             font-family: 'JetBrains Mono', monospace; 
             overflow: hidden; 
             color: white; 
         }
 
-        /* Фоновые частицы */
-        canvas#particles { 
-            position: fixed; 
-            top: 0; 
-            left: 0; 
-            width: 100%; 
-            height: 100%; 
-            z-index: 1; 
-            pointer-events: none; 
-        }
+        /* Глубокий световой градиент на фоне */
         .background-overlay { 
             position: fixed; 
             top: 0; 
             left: 0; 
             width: 100%; 
             height: 100%; 
-            background: #000; 
+            background: radial-gradient(circle at 50% 50%, rgba(160, 185, 255, 0.14) 0%, rgba(40, 50, 90, 0.08) 40%, #020205 85%);
             z-index: 0; 
+        }
+
+        /* Мягкие световые ауры */
+        .ambient-light {
+            position: fixed;
+            width: 65vw;
+            height: 65vw;
+            max-width: 700px;
+            max-height: 700px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, rgba(130, 160, 255, 0.04) 50%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            filter: blur(45px);
+            z-index: 1;
+            pointer-events: none;
+            animation: breatheLight 7s ease-in-out infinite alternate;
+        }
+
+        @keyframes breatheLight {
+            0% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.6; }
+            100% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+        }
+
+        canvas#particles { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            z-index: 2; 
+            pointer-events: none; 
         }
 
         /* Начальный экран */
@@ -45,29 +68,29 @@
             left: 0; 
             width: 100%; 
             height: 100%;
-            background: #000; 
+            background: #020205; 
             z-index: 100; 
             display: flex; 
             justify-content: center; 
             align-items: center;
             cursor: pointer; 
-            transition: opacity 1.2s ease, visibility 1.2s ease;
+            transition: opacity 1.4s ease, visibility 1.4s ease;
         }
-        .glow-text {
+        .intro-text {
             font-size: 13px; 
             letter-spacing: 6px; 
             text-transform: uppercase;
             color: #fff; 
-            text-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.9), 0 0 30px rgba(180, 200, 255, 0.5);
             animation: pulse 2.5s infinite;
             user-select: none;
         }
         @keyframes pulse { 
-            0%, 100% { opacity: 0.2; transform: scale(0.98); } 
+            0%, 100% { opacity: 0.25; transform: scale(0.98); } 
             50% { opacity: 1; transform: scale(1); } 
         }
 
-        /* Основной контент */
+        /* Основной экран с главной надписью */
         #main-content { 
             opacity: 0; 
             display: flex; 
@@ -76,129 +99,168 @@
             height: 100vh; 
             position: relative; 
             z-index: 10; 
-            transition: opacity 1.8s ease, visibility 1.8s ease; 
+            transition: opacity 2s ease, visibility 2s ease; 
             visibility: hidden; 
+            padding: 0 20px;
+            text-align: center;
         }
         #main-content.visible {
             opacity: 1;
             visibility: visible;
         }
 
-        .card { 
-            background: rgba(255, 255, 255, 0.02); 
-            backdrop-filter: blur(15px); 
-            -webkit-backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.05); 
-            padding: 45px 35px; 
-            border-radius: 20px; 
-            width: 310px; 
-            max-width: 85vw;
-            text-align: center; 
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8); 
-        }
-        
-        .avatar { 
-            width: 120px; 
-            height: 120px; 
-            border-radius: 12px; 
-            margin: 0 auto 25px; 
-            border: 1px solid rgba(255, 255, 255, 0.08); 
-            overflow: hidden; 
-        }
-        .avatar img { 
-            width: 100%; 
-            height: 100%; 
-            object-fit: cover; 
-            filter: grayscale(1) contrast(1.1); 
-            transition: filter 0.5s ease;
-        }
-        .avatar:hover img {
-            filter: grayscale(0) contrast(1.05);
+        .glow-title {
+            font-size: clamp(24px, 6vw, 44px);
+            font-weight: 400;
+            letter-spacing: 12px;
+            padding-left: 12px;
+            text-transform: lowercase;
+            color: #ffffff;
+            text-shadow: 
+                0 0 10px rgba(255, 255, 255, 0.95),
+                0 0 25px rgba(255, 255, 255, 0.75),
+                0 0 50px rgba(170, 195, 255, 0.6),
+                0 0 90px rgba(130, 165, 255, 0.4);
+            animation: textGlow 4s ease-in-out infinite alternate;
+            user-select: none;
         }
 
-        h1 { 
-            font-size: 22px; 
-            letter-spacing: 8px; 
-            margin: 10px 0; 
-            text-transform: uppercase; 
-            font-weight: 500; 
-            padding-left: 8px; /* Компенсация letter-spacing для точного центрирования */
-        }
-        p { 
-            color: #666; 
-            font-size: 10px; 
-            margin-bottom: 35px; 
-            line-height: 1.7; 
-            letter-spacing: 1px; 
-        }
-
-        .links {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
+        @keyframes textGlow {
+            0% {
+                text-shadow: 
+                    0 0 8px rgba(255, 255, 255, 0.8),
+                    0 0 20px rgba(255, 255, 255, 0.5),
+                    0 0 40px rgba(170, 195, 255, 0.35);
+                opacity: 0.88;
+            }
+            100% {
+                text-shadow: 
+                    0 0 14px rgba(255, 255, 255, 1),
+                    0 0 32px rgba(255, 255, 255, 0.85),
+                    0 0 65px rgba(170, 195, 255, 0.7),
+                    0 0 110px rgba(130, 165, 255, 0.5);
+                opacity: 1;
+            }
         }
 
-        .btn { 
-            display: block; 
-            text-decoration: none; 
-            color: #fff; 
-            background: rgba(255, 255, 255, 0.03); 
-            padding: 13px; 
-            border-radius: 6px; 
-            border: 1px solid rgba(255, 255, 255, 0.08); 
-            transition: all 0.4s ease; 
-            font-size: 10px; 
-            letter-spacing: 3px; 
-            text-transform: uppercase; 
+        /* Кнопка звука */
+        #sound-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: rgba(255, 255, 255, 0.6);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 2px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: 0.3s;
+            display: none;
+            backdrop-filter: blur(8px);
         }
-        .btn:hover { 
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 255, 255, 0.3);
-            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
-            transform: translateY(-2px);
+        #sound-toggle:hover {
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
         }
     </style>
 </head>
 <body>
 
     <div class="background-overlay"></div>
+    <div class="ambient-light"></div>
     <canvas id="particles"></canvas>
 
-    <!-- Начальный экран входа -->
+    <!-- Если рядом есть music.mp3 — включится он, иначе запустится встроенный эмбиент -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="sound-toggle">sound: on</button>
+
     <div id="intro">
-        <div class="glow-text">[ click to enter ]</div>
+        <div class="intro-text">[ click to enter ]</div>
     </div>
 
-    <!-- Основная карточка -->
     <div id="main-content">
-        <div class="card">
-            <div class="avatar">
-                <!-- Замените ссылку на ваше фото -->
-                <img src="https://placeholder.com" alt="Flowy Avatar">
-            </div>
-            <h1>Flowy</h1>
-            <p>developer // designer // creator<br>building minimalist digital experiences</p>
-            
-            <div class="links">
-                <a href="https://t.me" target="_blank" class="btn">Telegram</a>
-                <a href="https://github.com" target="_blank" class="btn">GitHub</a>
-                <a href="https://discord.com" target="_blank" class="btn">Discord</a>
-            </div>
-        </div>
+        <h1 class="glow-title">just again</h1>
     </div>
 
     <script>
-        // Логика перехода с начального экрана
         const intro = document.getElementById('intro');
         const mainContent = document.getElementById('main-content');
+        const bgMusic = document.getElementById('bg-music');
+        const soundToggle = document.getElementById('sound-toggle');
+
+        let audioCtx = null;
+        let isPlaying = false;
+        let useSynth = false;
+        let masterGain = null;
+
+        function startAmbientSynth() {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContext();
+            masterGain = audioCtx.createGain();
+            masterGain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+            masterGain.connect(audioCtx.destination);
+
+            const freqs = [110, 164.81, 196.00, 246.94];
+            freqs.forEach((f, idx) => {
+                const osc = audioCtx.createOscillator();
+                const oscGain = audioCtx.createGain();
+                osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+                osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+                oscGain.gain.setValueAtTime(0.25 / freqs.length, audioCtx.currentTime);
+                
+                osc.connect(oscGain);
+                oscGain.connect(masterGain);
+                osc.start();
+            });
+            useSynth = true;
+            isPlaying = true;
+        }
+
+        bgMusic.volume = 0.4;
 
         intro.addEventListener('click', () => {
             intro.style.opacity = '0';
             intro.style.visibility = 'hidden';
             mainContent.classList.add('visible');
+            soundToggle.style.display = 'block';
+
+            bgMusic.play().then(() => {
+                isPlaying = true;
+            }).catch(() => {
+                startAmbientSynth();
+            });
         });
 
-        // Анимация фоновых частиц
+        soundToggle.addEventListener('click', () => {
+            if (isPlaying) {
+                if (useSynth && audioCtx) {
+                    audioCtx.suspend();
+                } else {
+                    bgMusic.pause();
+                }
+                soundToggle.textContent = 'sound: off';
+                isPlaying = false;
+            } else {
+                if (useSynth && audioCtx) {
+                    audioCtx.resume();
+                } else {
+                    bgMusic.play();
+                }
+                soundToggle.textContent = 'sound: on';
+                isPlaying = true;
+            }
+        });
+
+        // Светящиеся частицы и линии связи на фоне
         const canvas = document.getElementById('particles');
         const ctx = canvas.getContext('2d');
         let particlesArray = [];
@@ -214,47 +276,23 @@
             constructor() {
                 this.x = Math.random() * canvas.width;
                 this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 1.5 + 0.3;
-                this.speedX = (Math.random() - 0.5) * 0.4;
-                this.speedY = (Math.random() - 0.5) * 0.4;
-                this.opacity = Math.random() * 0.5 + 0.1;
+                this.size = Math.random() * 2.2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.5 - 0.15;
+                this.opacity = Math.random() * 0.7 + 0.2;
+                this.glow = Math.random() > 0.6;
             }
             update() {
                 this.x += this.speedX;
                 this.y += this.speedY;
-
                 if (this.x > canvas.width) this.x = 0;
                 if (this.x < 0) this.x = canvas.width;
                 if (this.y > canvas.height) this.y = 0;
                 if (this.y < 0) this.y = canvas.height;
             }
             draw() {
-                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
-
-        function initParticles() {
-            particlesArray = [];
-            const numberOfParticles = Math.floor((canvas.width * canvas.height) / 15000);
-            for (let i = 0; i < numberOfParticles; i++) {
-                particlesArray.push(new Particle());
-            }
-        }
-
-        function animateParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            for (let i = 0; i < particlesArray.length; i++) {
-                particlesArray[i].update();
-                particlesArray[i].draw();
-            }
-            requestAnimationFrame(animateParticles);
-        }
-
-        initParticles();
-        animateParticles();
-    </script>
-</body>
-</html>
+                ctx.save();
+                if (this.glow) {
+                    ctx.shadowBlur = 12;
+                    ctx.shadowColor = 'rgba(200, 220, 255, 0.9)';
+                }
