@@ -5,46 +5,158 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Flowy - Portfolio</title>
     <style>
-        @import url('https://fonts.googleapis.com');
+        /* Исправленная ссылка для загрузки шрифта JetBrains Mono */
+        @import url('https://googleapis.com');
         
-        body, html { margin: 0; padding: 0; height: 100%; background: #000; font-family: 'JetBrains Mono', monospace; overflow: hidden; color: white; }
+        body, html { 
+            margin: 0; 
+            padding: 0; 
+            height: 100%; 
+            background: #000; 
+            font-family: 'JetBrains Mono', monospace; 
+            overflow: hidden; 
+            color: white; 
+        }
 
         /* Фоновые частицы */
-        canvas#particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-        .background-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 0; }
+        canvas#particles { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            z-index: 1; 
+            pointer-events: none; 
+        }
+        .background-overlay { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: #000; 
+            z-index: 0; 
+        }
 
         /* Начальный экран */
         #intro {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: #000; z-index: 100; display: flex; justify-content: center; align-items: center;
-            cursor: pointer; transition: opacity 1.2s, visibility 1.2s;
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%;
+            background: #000; 
+            z-index: 100; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            cursor: pointer; 
+            transition: opacity 1.2s ease, visibility 1.2s ease;
         }
         .glow-text {
-            font-size: 13px; letter-spacing: 6px; text-transform: uppercase;
-            color: #fff; text-shadow: 0 0 12px #fff;
+            font-size: 13px; 
+            letter-spacing: 6px; 
+            text-transform: uppercase;
+            color: #fff; 
+            text-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
             animation: pulse 2.5s infinite;
+            user-select: none;
         }
-        @keyframes pulse { 0%, 100% { opacity: 0.2; transform: scale(0.98); } 50% { opacity: 1; transform: scale(1); } }
+        @keyframes pulse { 
+            0%, 100% { opacity: 0.2; transform: scale(0.98); } 
+            50% { opacity: 1; transform: scale(1); } 
+        }
 
         /* Основной контент */
-        #main-content { opacity: 0; display: flex; justify-content: center; align-items: center; height: 100vh; position: relative; z-index: 10; transition: opacity 2s; visibility: hidden; }
+        #main-content { 
+            opacity: 0; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            position: relative; 
+            z-index: 10; 
+            transition: opacity 1.8s ease, visibility 1.8s ease; 
+            visibility: hidden; 
+        }
+        #main-content.visible {
+            opacity: 1;
+            visibility: visible;
+        }
 
-        .card { background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.05); padding: 45px 35px; border-radius: 20px; width: 310px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
+        .card { 
+            background: rgba(255, 255, 255, 0.02); 
+            backdrop-filter: blur(15px); 
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.05); 
+            padding: 45px 35px; 
+            border-radius: 20px; 
+            width: 310px; 
+            max-width: 85vw;
+            text-align: center; 
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8); 
+        }
         
-        .avatar { width: 120px; height: 120px; border-radius: 12px; margin: 0 auto 25px; border: 1px solid rgba(255,255,255,0.08); overflow: hidden; }
-        .avatar img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); }
+        .avatar { 
+            width: 120px; 
+            height: 120px; 
+            border-radius: 12px; 
+            margin: 0 auto 25px; 
+            border: 1px solid rgba(255, 255, 255, 0.08); 
+            overflow: hidden; 
+        }
+        .avatar img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            filter: grayscale(1) contrast(1.1); 
+            transition: filter 0.5s ease;
+        }
+        .avatar:hover img {
+            filter: grayscale(0) contrast(1.05);
+        }
 
-        h1 { font-size: 22px; letter-spacing: 8px; margin: 10px 0; text-transform: uppercase; font-weight: 500; }
-        p { color: #555; font-size: 10px; margin-bottom: 35px; line-height: 1.7; letter-spacing: 1px; }
+        h1 { 
+            font-size: 22px; 
+            letter-spacing: 8px; 
+            margin: 10px 0; 
+            text-transform: uppercase; 
+            font-weight: 500; 
+            padding-left: 8px; /* Компенсация letter-spacing для точного центрирования */
+        }
+        p { 
+            color: #666; 
+            font-size: 10px; 
+            margin-bottom: 35px; 
+            line-height: 1.7; 
+            letter-spacing: 1px; 
+        }
 
-        .btn { display: block; text-decoration: none; color: #fff; background: rgba(255,255,255,0.03); padding: 13px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.08); transition: 0.4s; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; }
-        .btn:hover { background: #fff; color: #000; box-shadow: 0 0 15px rgba(255,255,255,0.1); }
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
 
-        /* Плеер */
-        .player { position: fixed; bottom: 35px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; background: rgba(0,0,0,0.6); padding: 12px 22px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.04); z-index: 20; backdrop-filter: blur(5px); }
-        .player-status { width: 5px; height: 5px; background: #fff; border-radius: 50%; box-shadow: 0 0 8px #fff; animation: blink 2s infinite; }
-        @keyframes blink { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
-        .track-name { font-size: 10px; color: #fff; margin-left: 15px; opacity: 0.8; letter-spacing: 1px; }
+        .btn { 
+            display: block; 
+            text-decoration: none; 
+            color: #fff; 
+            background: rgba(255, 255, 255, 0.03); 
+            padding: 13px; 
+            border-radius: 6px; 
+            border: 1px solid rgba(255, 255, 255, 0.08); 
+            transition: all 0.4s ease; 
+            font-size: 10px; 
+            letter-spacing: 3px; 
+            text-transform: uppercase; 
+        }
+        .btn:hover { 
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
     </style>
 </head>
 <body>
@@ -52,78 +164,72 @@
     <div class="background-overlay"></div>
     <canvas id="particles"></canvas>
 
-    <div id="intro" onclick="startSite()">
-        <div class="glow-text">Click to continue</div>
+    <!-- Начальный экран входа -->
+    <div id="intro">
+        <div class="glow-text">[ click to enter ]</div>
     </div>
 
+    <!-- Основная карточка -->
     <div id="main-content">
         <div class="card">
-            <div class="avatar"><img src="avatar.jpg" alt="avatar"></div>
-            <h1>FLOWY</h1>
-            <p>I study areas such as OSINT<br>and social engineering.</p>
-            <a href="https://t.me/wezotix" target="_blank" class="btn">Telegram</a>
-        </div>
-
-        <div class="player">
-            <div class="player-status"></div>
-            <span class="track-name">leadwave – memories</span>
+            <div class="avatar">
+                <!-- Замените ссылку на ваше фото -->
+                <img src="https://placeholder.com" alt="Flowy Avatar">
+            </div>
+            <h1>Flowy</h1>
+            <p>developer // designer // creator<br>building minimalist digital experiences</p>
+            
+            <div class="links">
+                <a href="https://t.me" target="_blank" class="btn">Telegram</a>
+                <a href="https://github.com" target="_blank" class="btn">GitHub</a>
+                <a href="https://discord.com" target="_blank" class="btn">Discord</a>
+            </div>
         </div>
     </div>
 
-    <!-- Аудиофайл должен называться music.mp3 -->
-    <audio id="audio" loop> 
-        <source src="music.mp3" type="audio/mpeg"> 
-    </audio>
-
     <script>
-        const audio = document.getElementById('audio');
+        // Логика перехода с начального экрана
+        const intro = document.getElementById('intro');
+        const mainContent = document.getElementById('main-content');
 
-        function startSite() {
-            const intro = document.getElementById('intro');
-            const main = document.getElementById('main-content');
-            
+        intro.addEventListener('click', () => {
             intro.style.opacity = '0';
-            setTimeout(() => {
-                intro.style.visibility = 'hidden';
-                main.style.visibility = 'visible';
-                main.style.opacity = '1';
-            }, 1200);
+            intro.style.visibility = 'hidden';
+            mainContent.classList.add('visible');
+        });
 
-            // Попытка воспроизведения
-            audio.volume = 0.6;
-            audio.play().catch(error => {
-                console.log("Playback blocked:", error);
-            });
-        }
-
-        // --- Система летающих частиц ---
+        // Анимация фоновых частиц
         const canvas = document.getElementById('particles');
         const ctx = canvas.getContext('2d');
         let particlesArray = [];
 
-        function resize() {
+        function resizeCanvas() {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
         }
-        window.addEventListener('resize', resize);
-        resize();
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
 
         class Particle {
-            constructor() { this.init(); }
-            init() {
+            constructor() {
                 this.x = Math.random() * canvas.width;
                 this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 1.6 + 0.1;
-                this.speedX = Math.random() * 0.3 - 0.15;
-                this.speedY = Math.random() * 0.3 - 0.15;
+                this.size = Math.random() * 1.5 + 0.3;
+                this.speedX = (Math.random() - 0.5) * 0.4;
+                this.speedY = (Math.random() - 0.5) * 0.4;
+                this.opacity = Math.random() * 0.5 + 0.1;
             }
             update() {
                 this.x += this.speedX;
                 this.y += this.speedY;
-                if (this.x > canvas.width || this.x < 0 || this.y > canvas.height || this.y < 0) this.init();
+
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
             }
             draw() {
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
                 ctx.fill();
@@ -132,22 +238,23 @@
 
         function initParticles() {
             particlesArray = [];
-            for (let i = 0; i < 110; i++) {
+            const numberOfParticles = Math.floor((canvas.width * canvas.height) / 15000);
+            for (let i = 0; i < numberOfParticles; i++) {
                 particlesArray.push(new Particle());
             }
         }
 
-        function animate() {
+        function animateParticles() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             for (let i = 0; i < particlesArray.length; i++) {
                 particlesArray[i].update();
                 particlesArray[i].draw();
             }
-            requestAnimationFrame(animate);
+            requestAnimationFrame(animateParticles);
         }
 
         initParticles();
-        animate();
+        animateParticles();
     </script>
 </body>
 </html>
