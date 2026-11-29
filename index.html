@@ -27,7 +27,6 @@
             display: none;
         }
 
-        /* Чистый монохромный световой фон */
         .background-overlay { 
             position: fixed; 
             inset: 0;
@@ -35,7 +34,6 @@
             z-index: 0; 
         }
 
-        /* Мягкое белое сияние за карточкой */
         .ambient-light {
             position: fixed;
             width: 75vw;
@@ -67,7 +65,6 @@
             pointer-events: none; 
         }
 
-        /* Начальный экран для разблокировки звука */
         #intro {
             position: fixed; 
             inset: 0;
@@ -96,10 +93,6 @@
             background: rgba(255, 255, 255, 0.015);
             transition: border-color 0.4s ease, background 0.4s ease;
         }
-        #intro:hover .intro-box {
-            border-color: rgba(255, 255, 255, 0.25);
-            background: rgba(255, 255, 255, 0.03);
-        }
 
         .intro-text {
             font-size: 11px; 
@@ -117,7 +110,6 @@
             50% { opacity: 1; } 
         }
 
-        /* Основной экран с карточкой */
         #main-content { 
             opacity: 0; 
             display: flex; 
@@ -137,7 +129,6 @@
             pointer-events: auto;
         }
 
-        /* Минималистичная карточка */
         .card { 
             background: rgba(255, 255, 255, 0.02); 
             backdrop-filter: blur(14px); 
@@ -151,7 +142,6 @@
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85); 
         }
         
-        /* Аватарка */
         .avatar { 
             width: 118px; 
             height: 118px; 
@@ -182,7 +172,6 @@
             z-index: 1;
         }
 
-        /* Светящаяся белая надпись just again под аватаркой */
         .glow-title { 
             font-size: 18px; 
             letter-spacing: 7px; 
@@ -213,30 +202,25 @@
             }
         }
 
-        /* Кнопка звука */
         #sound-toggle {
             position: fixed;
             top: 20px;
             right: 20px;
             z-index: 50;
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            color: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: rgba(255, 255, 255, 0.75);
             font-family: 'JetBrains Mono', monospace;
             font-size: 9px;
             font-weight: 300;
             letter-spacing: 2px;
-            padding: 7px 11px;
+            padding: 8px 12px;
             border-radius: 6px;
             cursor: pointer;
             text-transform: lowercase;
             transition: 0.3s;
             display: none;
             backdrop-filter: blur(8px);
-        }
-        #sound-toggle:hover {
-            color: #fff;
-            border-color: rgba(255, 255, 255, 0.3);
         }
         #enter-toggle:checked ~ #sound-toggle {
             display: block;
@@ -251,19 +235,19 @@
     <div class="ambient-light"></div>
     <canvas id="snow"></canvas>
 
-    <!-- Твой аудиофайл track.mp3 -->
-    <audio id="bg-music" src="./track.mp3" loop preload="auto" playsinline></audio>
+    <!-- Прямое подключение track.mp3 -->
+    <audio id="bg-music" preload="auto" loop playsinline>
+        <source src="track.mp3" type="audio/mpeg">
+    </audio>
 
-    <button id="sound-toggle" onclick="toggleAudio()">sound: on</button>
+    <button id="sound-toggle" onclick="toggleAudio()">sound: loading...</button>
 
-    <!-- Начальный экран -->
-    <label for="enter-toggle" id="intro" ontouchstart="playMusicNow()" onclick="playMusicNow()">
+    <label for="enter-toggle" id="intro" onclick="playMusicNow()">
         <div class="intro-box">
             <div class="intro-text">click to enter</div>
         </div>
     </label>
 
-    <!-- Карточка с аватаркой и надписью just again -->
     <div id="main-content">
         <div class="card">
             <div class="avatar">
@@ -274,7 +258,7 @@
                         <text x="50%" y="53%" dominant-baseline="middle" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-family="monospace" font-size="24" font-weight="300">m</text>
                     </svg>
                 </div>
-                <img src="./IMG_20261127_090648_326.jpg" alt="miary" onerror="this.style.display='none'">
+                <img src="IMG_20261127_090648_326.jpg" alt="miary" onerror="this.style.display='none'">
             </div>
             <h1 class="glow-title">just again</h1>
         </div>
@@ -283,30 +267,49 @@
     <script>
         var bgMusic = document.getElementById('bg-music');
         var btn = document.getElementById('sound-toggle');
-        var started = false;
+
+        bgMusic.addEventListener('error', function() {
+            btn.textContent = 'error: no track.mp3';
+        });
 
         function playMusicNow() {
-            if (started) return;
-            started = true;
-
-            bgMusic.volume = 0.6;
-            bgMusic.play().then(function() {
-                btn.textContent = 'sound: on';
-            }).catch(function(err) {
-                btn.textContent = 'sound: off';
-                started = false;
-            });
+            bgMusic.volume = 0.7;
+            bgMusic.load();
+            var promise = bgMusic.play();
+            if (promise !== undefined) {
+                promise.then(function() {
+                    btn.textContent = 'sound: on';
+                }).catch(function(error) {
+                    btn.textContent = 'tap to play';
+                });
+            }
         }
 
         function toggleAudio() {
             if (bgMusic.paused) {
-                bgMusic.play();
-                btn.textContent = 'sound: on';
+                bgMusic.play().then(function() {
+                    btn.textContent = 'sound: on';
+                }).catch(function() {
+                    btn.textContent = 'error: blocked';
+                });
             } else {
                 bgMusic.pause();
                 btn.textContent = 'sound: off';
             }
         }
 
-        // Плавные белые снежинки
+        // Снежинки
         var canvas = document.getElementById('snow');
+        var ctx = canvas.getContext('2d');
+        var flakes = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        function createSnow() {
+            flakes = [];
+            var count = Math.floor((canvas.width * canvas.height) / 8000);
