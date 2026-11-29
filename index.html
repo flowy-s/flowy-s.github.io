@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>just again</title>
+    <title>miary</title>
     <style>
         @import url('https://googleapis.com');
         
@@ -27,7 +27,7 @@
             display: none;
         }
 
-        /* Чистый монохромный световой фон без синего оттенка */
+        /* Чистый монохромный световой фон */
         .background-overlay { 
             position: fixed; 
             inset: 0;
@@ -58,7 +58,6 @@
             100% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
         }
 
-        /* Снежинки поверх фона, но под карточкой */
         canvas#snow { 
             position: fixed; 
             inset: 0;
@@ -183,11 +182,11 @@
             z-index: 1;
         }
 
-        /* Чистая светящаяся белая надпись just again */
+        /* Светящаяся надпись miary */
         .glow-title { 
             font-size: 18px; 
-            letter-spacing: 7px; 
-            padding-left: 7px;
+            letter-spacing: 8px; 
+            padding-left: 8px;
             margin: 0; 
             text-transform: lowercase; 
             font-weight: 300; 
@@ -252,33 +251,33 @@
     <div class="ambient-light"></div>
     <canvas id="snow"></canvas>
 
-    <audio id="bg-music" loop preload="auto">
-        <source src="music.mp3" type="audio/mpeg">
-    </audio>
+    <!-- Файл музыки должен называться строго music.mp3 (маленькими буквами) в той же папке -->
+    <audio id="bg-music" src="./music.mp3" loop preload="auto" playsinline></audio>
 
     <button id="sound-toggle" onclick="toggleAudio()">sound: on</button>
 
-    <!-- Минималистичный начальный экран -->
+    <!-- Начальный экран -->
     <label for="enter-toggle" id="intro" onclick="startAudio()">
         <div class="intro-box">
             <div class="intro-text">click to enter</div>
         </div>
     </label>
 
-    <!-- Карточка после перехода -->
+    <!-- Карточка miary -->
     <div id="main-content">
         <div class="card">
             <div class="avatar">
                 <div class="avatar-fallback">
                     <svg width="118" height="118" viewBox="0 0 118 118" xmlns="http://w3.org">
                         <rect width="118" height="118" fill="#090909"/>
-                        <circle cx="59" cy="59" r="32" stroke="rgba(255,255,255,0.16)" stroke-width="1" fill="none"/>
-                        <circle cx="59" cy="59" r="3" fill="rgba(255,255,255,0.85)"/>
+                        <circle cx="59" cy="59" r="34" stroke="rgba(255,255,255,0.14)" stroke-width="1" fill="none"/>
+                        <text x="50%" y="53%" dominant-baseline="middle" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-family="monospace" font-size="24" font-weight="300">m</text>
                     </svg>
                 </div>
-                <img src="avatar.jpg" alt="" onerror="this.style.display='none'">
+                <!-- Файл аватарки должен называться строго avatar.jpg (маленькими буквами) в той же папке -->
+                <img src="./avatar.jpg" alt="miary" onerror="this.style.display='none'">
             </div>
-            <h1 class="glow-title">just again</h1>
+            <h1 class="glow-title">miary</h1>
         </div>
     </div>
 
@@ -303,6 +302,3 @@
 
                 var freqs = [110, 164.81, 196.00, 246.94];
                 for (var i = 0; i < freqs.length; i++) {
-                    var osc = audioCtx.createOscillator();
-                    var oscGain = audioCtx.createGain();
-                    osc.type = i % 2 === 0 ? 'sine' : 'triangle';
